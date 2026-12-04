@@ -1,0 +1,419 @@
+{
+  "project": {
+    "name": "The Unplugged House",
+    "subtitle": "Interactive DC Circuit Simulator & Household Wiring Laboratory",
+    "defaultVoltage": 12,
+    "minVoltage": 1,
+    "maxVoltage": 24,
+    "defaultMode": "parallel"
+  },
+  "appliances": [
+    {
+      "id": "cl",
+      "n": "Ceiling Light",
+      "room": "Living Room",
+      "t": "light",
+      "R": 24,
+      "x": 115,
+      "y": 95,
+      "jb": "JB1",
+      "sw": {
+        "x": 115,
+        "y": 58
+      },
+      "outlet": null
+    },
+    {
+      "id": "lf",
+      "n": "Living Room Fan",
+      "room": "Living Room",
+      "t": "fan",
+      "R": 12,
+      "x": 245,
+      "y": 95,
+      "jb": "JB1",
+      "sw": {
+        "x": 245,
+        "y": 58
+      },
+      "outlet": {
+        "x": 245,
+        "y": 40
+      }
+    },
+    {
+      "id": "tv",
+      "n": "Television",
+      "room": "Living Room",
+      "t": "tv",
+      "R": 8,
+      "x": 180,
+      "y": 144,
+      "jb": "JB2",
+      "sw": {
+        "x": 142,
+        "y": 160
+      },
+      "outlet": {
+        "x": 220,
+        "y": 196
+      }
+    },
+    {
+      "id": "bl",
+      "n": "Bedroom Light",
+      "room": "Bedroom",
+      "t": "light",
+      "R": 24,
+      "x": 410,
+      "y": 95,
+      "jb": "JB3",
+      "sw": {
+        "x": 410,
+        "y": 58
+      },
+      "outlet": null
+    },
+    {
+      "id": "bf",
+      "n": "Bedroom Fan",
+      "room": "Bedroom",
+      "t": "fan",
+      "R": 12,
+      "x": 565,
+      "y": 125,
+      "jb": "JB3",
+      "sw": {
+        "x": 565,
+        "y": 68
+      },
+      "outlet": {
+        "x": 615,
+        "y": 125
+      }
+    },
+    {
+      "id": "rf",
+      "n": "Refrigerator",
+      "room": "Kitchen",
+      "t": "fridge",
+      "R": 6,
+      "x": 92,
+      "y": 318,
+      "jb": "JB4",
+      "sw": {
+        "x": 92,
+        "y": 260
+      },
+      "outlet": {
+        "x": 52,
+        "y": 318
+      }
+    },
+    {
+      "id": "kl",
+      "n": "Kitchen Light",
+      "room": "Kitchen",
+      "t": "light",
+      "R": 24,
+      "x": 185,
+      "y": 295,
+      "jb": "JB4",
+      "sw": {
+        "x": 185,
+        "y": 252
+      },
+      "outlet": null
+    },
+    {
+      "id": "dl",
+      "n": "Dining Light",
+      "room": "Dining Area",
+      "t": "light",
+      "R": 24,
+      "x": 510,
+      "y": 305,
+      "jb": "JB5",
+      "sw": {
+        "x": 510,
+        "y": 256
+      },
+      "outlet": null
+    }
+  ],
+  "rooms": [
+    {
+      "name": "Living Room",
+      "x": 30,
+      "y": 30,
+      "w": 290,
+      "h": 180,
+      "lx": 40,
+      "ly": 47
+    },
+    {
+      "name": "Bedroom",
+      "x": 320,
+      "y": 30,
+      "w": 330,
+      "h": 180,
+      "lx": 332,
+      "ly": 64
+    },
+    {
+      "name": "Kitchen",
+      "x": 30,
+      "y": 210,
+      "w": 210,
+      "h": 180,
+      "lx": 40,
+      "ly": 382
+    },
+    {
+      "name": "Bathroom",
+      "x": 240,
+      "y": 210,
+      "w": 130,
+      "h": 180,
+      "lx": 250,
+      "ly": 228
+    },
+    {
+      "name": "Dining Area",
+      "x": 370,
+      "y": 210,
+      "w": 280,
+      "h": 180,
+      "lx": 382,
+      "ly": 228
+    }
+  ],
+  "mdp": {
+    "id": "MDP",
+    "name": "Main Distribution Panel",
+    "room": "Living Room / Utility Wall",
+    "x": 48,
+    "y": 205
+  },
+  "junctionBoxes": [
+    {
+      "id": "JB1",
+      "name": "Junction Box JB1",
+      "room": "Living Room",
+      "x": 180,
+      "y": 44,
+      "apps": [
+        "cl",
+        "lf"
+      ]
+    },
+    {
+      "id": "JB2",
+      "name": "Junction Box JB2",
+      "room": "Living Room",
+      "x": 180,
+      "y": 205,
+      "apps": [
+        "tv"
+      ]
+    },
+    {
+      "id": "JB3",
+      "name": "Junction Box JB3",
+      "room": "Bedroom",
+      "x": 460,
+      "y": 44,
+      "apps": [
+        "bl",
+        "bf"
+      ]
+    },
+    {
+      "id": "JB4",
+      "name": "Junction Box JB4",
+      "room": "Kitchen",
+      "x": 140,
+      "y": 228,
+      "apps": [
+        "rf",
+        "kl"
+      ]
+    },
+    {
+      "id": "JB5",
+      "name": "Junction Box JB5",
+      "room": "Dining Area",
+      "x": 510,
+      "y": 228,
+      "apps": [
+        "dl"
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "title": "1. Direct Current & Conventional Flow",
+      "body": "Direct current (DC) flows in one direction. Conventional current leaves the positive (+) terminal of the DC source, travels through the external circuit, and returns to the negative (−) terminal. Electrons physically drift in the opposite direction."
+    },
+    {
+      "title": "2. Series Circuits",
+      "body": "One shared electrical pathway. The same current flows through every component, R_total = R1 + R2 + …, and the source voltage divides across loads (V_n = I × R_n). Opening any switch or burning out any appliance interrupts the entire loop."
+    },
+    {
+      "title": "3. Parallel Circuits",
+      "body": "Each appliance has its own independent branch across the DC rails. Every closed branch receives the full source voltage, I_n = V / R_n, I_total = ΣI_n, and 1/R_total = Σ(1/R_n). Opening one branch does not stop the others."
+    },
+    {
+      "title": "4. Ohm's Law",
+      "body": "V = I × R, where V is voltage in volts (V), I is current in amperes (A), and R is resistance in ohms (Ω). Example: 12 V across a 24 Ω light gives I = 12 / 24 = 0.500 A."
+    },
+    {
+      "title": "5. Electrical Power & Conservation",
+      "body": "P = V × I = I² × R = V² / R, measured in watts (W). By conservation of energy, total power delivered by the DC source equals the sum of power dissipated by all active appliances."
+    },
+    {
+      "title": "6. Kirchhoff's Laws (KCL & KVL)",
+      "body": "Kirchhoff's Current Law (KCL) states that total current entering any junction box equals total current leaving it. Kirchhoff's Voltage Law (KVL) states that the algebraic sum of voltage rises and drops around any closed loop equals zero."
+    },
+    {
+      "title": "7. Open Circuits & Household DC Model Limits",
+      "body": "An open switch or burned-out filament breaks the conducting path (I = 0 A, P = 0 W). Note that this lab uses a low-voltage DC model for clarity; real residential buildings use AC mains with live, neutral, and protective earth grounding conductors."
+    }
+  ],
+  "experiments": [
+    {
+      "title": "Experiment 1: One bulb burns out",
+      "objective": "Compare fault behavior in series vs parallel wiring.",
+      "steps": [
+        "Select Series Wiring.",
+        "Turn on all appliances.",
+        "Burn out the Ceiling Light.",
+        "Observe the house, wiring layer, and circuit diagram.",
+        "Switch to Parallel Wiring and repeat.",
+        "Compare the results."
+      ],
+      "preset": {
+        "mode": "series",
+        "V": 12
+      }
+    },
+    {
+      "title": "Experiment 2: Changing the supply voltage",
+      "objective": "Verify Ohm's Law across appliances.",
+      "steps": [
+        "Select an appliance (Dashboard table).",
+        "Keep its resistance constant.",
+        "Gradually raise the supply voltage from 12 V to 24 V.",
+        "Observe the branch current and verification panel.",
+        "Record your findings."
+      ],
+      "preset": {
+        "mode": "parallel",
+        "V": 12
+      }
+    },
+    {
+      "title": "Experiment 3: Understanding electrical power",
+      "objective": "Relate V, I, R, and P.",
+      "steps": [
+        "Select an appliance in the Power experiment.",
+        "Note its readings.",
+        "Change the supply voltage.",
+        "Compare P = V×I, I²×R, and V²/R.",
+        "Explain the results."
+      ],
+      "preset": {
+        "mode": "parallel",
+        "V": 12
+      }
+    },
+    {
+      "title": "Experiment 4: Switching appliances independently",
+      "objective": "Inspect junction currents and branch isolation.",
+      "steps": [
+        "Select Parallel Wiring and X-Ray House view.",
+        "Turn on all appliances and click Junction Box JB4.",
+        "Switch off the Refrigerator.",
+        "Observe JB4's updated current and the Kitchen Light.",
+        "Turn the Refrigerator back on."
+      ],
+      "preset": {
+        "mode": "parallel",
+        "V": 12,
+        "vmode": "xray"
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "question": "One bulb burns out in a series circuit. What happens to the others?",
+      "options": [
+        "They get brighter",
+        "They go out",
+        "Nothing changes"
+      ],
+      "answer": 1,
+      "explanation": "Series has one path; an open component stops current everywhere."
+    },
+    {
+      "question": "In parallel, the voltage across each active branch is…",
+      "options": [
+        "Divided among branches",
+        "Zero",
+        "Equal to the source voltage"
+      ],
+      "answer": 2,
+      "explanation": "Every parallel branch connects directly across the supply rails."
+    },
+    {
+      "question": "12 V is applied across 24 Ω. The current is…",
+      "options": [
+        "0.5 A",
+        "2 A",
+        "288 A"
+      ],
+      "answer": 0,
+      "explanation": "I = V / R = 12 / 24 = 0.5 A."
+    },
+    {
+      "question": "A load draws 0.5 A at 12 V. Its power is…",
+      "options": [
+        "0.04 W",
+        "6 W",
+        "24 W"
+      ],
+      "answer": 1,
+      "explanation": "P = V × I = 12 × 0.5 = 6 W."
+    },
+    {
+      "question": "Two 12 Ω appliances in parallel have a total resistance of…",
+      "options": [
+        "24 Ω",
+        "12 Ω",
+        "6 Ω"
+      ],
+      "answer": 2,
+      "explanation": "1/R = 1/12 + 1/12 = 1/6, so R = 6 Ω."
+    },
+    {
+      "question": "Conventional current flows through the external circuit from…",
+      "options": [
+        "− to +",
+        "+ to −",
+        "Both ways"
+      ],
+      "answer": 1,
+      "explanation": "By convention, current flows from + toward −; electrons drift the opposite way."
+    },
+    {
+      "question": "According to Kirchhoff's Current Law (KCL), at any junction box…",
+      "options": [
+        "Incoming current exceeds outgoing current",
+        "Total incoming current equals total outgoing current",
+        "Current is always zero"
+      ],
+      "answer": 1,
+      "explanation": "Charge is conserved, so total current entering a junction equals total current leaving it."
+    }
+  ]
+}
