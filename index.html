@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Unplugged House | Interactive DC Circuit Simulator &amp; Wiring Lab</title>
+<meta name="description" content="An interactive educational DC circuit laboratory and household wiring visualization exploring series wiring, parallel wiring, Ohm's Law, Kirchhoff's Laws, electrical power, and household appliance behavior.">
+<meta name="theme-color" content="#0b1f3a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b1f3a'/%3E%3Cpath d='M5 16 16 6l11 10v10H5z' fill='%23fff'/%3E%3Cpath d='M17 10l-5 8h4l-1 5 5-8h-4z' fill='%231e90ff'/%3E%3Ccircle cx='5' cy='27' r='2' fill='%231e90ff'/%3E%3Ccircle cx='27' cy='27' r='2' fill='%231e90ff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true">
+    <rect width="32" height="32" rx="6" fill="#14305a"/>
+    <path d="M5 16 16 6l11 10v10H5z" fill="#fff"/>
+    <path d="M17 10l-5 8h4l-1 5 5-8h-4z" fill="#1e90ff"/>
+  </svg>
+  <div><h1>THE UNPLUGGED HOUSE<small>Interactive DC Circuit Simulator &amp; Household Wiring Laboratory</small></h1></div>
+  <span class="sp"></span>
+  <span id="st" role="status"></span>
+  <button data-a="pm" id="pmb">View: Normal</button>
+  <button data-a="help">Help</button>
+  <button data-a="reset">Reset</button>
+  <button data-a="set">Settings</button>
+</header>
+
+<nav class="nav" aria-label="Sections">
+  <button data-s="home" class="on"><b>Home Laboratory</b><i>Home</i></button>
+  <button data-s="circuit"><b>Circuit Simulator</b><i>Circuit</i></button>
+  <button data-s="dash"><b>Physics Dashboard</b><i>Data</i></button>
+  <button data-s="exp"><b>Experiment Lab</b><i>Lab</i></button>
+  <button data-s="learn"><b>Learning Center</b><i>Learn</i></button>
+  <button data-s="about"><b>About Project</b><i>About</i></button>
+</nav>
+<button id="ex" class="pri" data-a="pm0">Exit view</button>
+
+<main>
+<!-- ==================== SECTION 1: HOME LABORATORY ==================== -->
+<section class="sec on" id="s-home">
+  <div class="g2">
+    <div>
+      <div class="card">
+        <div class="card-hd">
+          <h2>Integrated House Wiring Visualization</h2>
+          <div class="pill-bar" role="group" aria-label="Inspection tools">
+            <button class="pill" id="btnWireInsp" data-a="wireInsp" title="Click individual wires or junction boxes to inspect conductors">Wire Inspection: OFF</button>
+          </div>
+        </div>
+
+        <!-- Viewing Mode Selector -->
+        <div class="toolbar" role="group" aria-label="Viewing mode selector">
+          <span class="toolbar-lbl">View Mode:</span>
+          <div class="pill-bar" id="viewModes">
+            <button class="pill" data-a="vmode" data-vm="normal">Normal House</button>
+            <button class="pill" data-a="vmode" data-vm="wiring">Hidden Wiring</button>
+            <button class="pill on" data-a="vmode" data-vm="xray">X-Ray House</button>
+            <button class="pill" data-a="vmode" data-vm="circuit">Circuit Diagram</button>
+            <button class="pill" data-a="vmode" data-vm="split">Split Comparison</button>
+          </div>
+        </div>
+
+        <!-- Room Inspection Selector -->
+        <div class="toolbar" role="group" aria-label="Room inspection selector">
+          <span class="toolbar-lbl">Room Filter:</span>
+          <div class="pill-bar" id="roomBar">
+            <button class="pill on" data-a="room" data-rm="all">All Rooms</button>
+            <button class="pill" data-a="room" data-rm="Living Room">Living Room</button>
+            <button class="pill" data-a="room" data-rm="Bedroom">Bedroom</button>
+            <button class="pill" data-a="room" data-rm="Kitchen">Kitchen</button>
+            <button class="pill" data-a="room" data-rm="Bathroom">Bathroom</button>
+            <button class="pill" data-a="room" data-rm="Dining Area">Dining Area</button>
+          </div>
+          <button class="sm" id="btnFullHouse" data-a="room" data-rm="all" style="display:none;margin-left:auto">Return to Full House</button>
+        </div>
+
+        <!-- Synchronized Visualization Container -->
+        <div id="visHost">
+          <div class="model-banner">
+            <span>ILLUSTRATIVE LOW-VOLTAGE DC WIRING MODEL</span>
+            <span class="sub" id="visSub">Synchronized Architectural Floor Plan + Physical DC Wiring</span>
+          </div>
+          <div id="visStage"></div>
+          <div class="legend" aria-label="Wiring color legend">
+            <span class="leg-item"><span class="sw-dot" style="background:var(--ac)"></span><b>Blue:</b> + DC Supply &amp; Active Flow (+→−)</span>
+            <span class="leg-item"><span class="sw-dot" style="background:var(--wire-neg)"></span><b>Dark Gray:</b> − Return / Inactive</span>
+            <span class="leg-item"><span class="sw-dot" style="background:var(--wa)"></span><b>Orange:</b> Open Switch / Interrupted</span>
+            <span class="leg-item"><span class="sw-dot" style="background:var(--er)"></span><b>Red:</b> Burned-Out Fault</span>
+            <span class="leg-item"><span class="sw-dot" style="background:var(--ok)"></span><b>Green:</b> Normal Operating</span>
+          </div>
+        </div>
+
+        <!-- Quick Appliance Switch Chips -->
+        <div class="chips" id="chips" style="margin-top:9px"></div>
+
+        <!-- Contextual Explanation & Live Event Message -->
+        <div id="msg" class="ctx-box" aria-live="polite"></div>
+        <div id="eduNote" class="mut" style="margin-top:6px"></div>
+
+        <!-- Educational Disclaimer -->
+        <div class="disclaimer">
+          <b>Educational Disclaimer:</b> This visualization represents an idealized low-voltage DC circuit simulation for educational purposes. It does not represent a complete residential AC electrical installation. Real household electrical wiring must comply with applicable electrical codes and must be designed, installed, and inspected by qualified professionals.
+        </div>
+      </div>
+
+      <!-- Compact Verification Summary at Bottom of Main Interface -->
+      <div class="card">
+        <div class="card-hd">
+          <h3>Live Calculation Verification Summary</h3>
+          <button class="sm" data-s="dash">Open Full Verification Panel →</button>
+        </div>
+        <div class="tiles" id="compactVer"></div>
+      </div>
+    </div>
+
+    <!-- Right Column: Controls, Inspector, Room Summary, Totals -->
+    <div>
+      <div class="card ctl">
+        <h3>Wiring Configuration</h3>
+        <div class="seg" role="group" aria-label="Wiring configuration">
+          <button data-a="mode" data-m="series" id="mS">Series Wiring</button>
+          <button data-a="mode" data-m="parallel" id="mP">Parallel Wiring</button>
+        </div>
+        <label style="display:block;margin-top:10px">DC Supply Voltage: <b id="vo"></b> V
+          <input type="range" id="vs" min="1" max="24" step="1" aria-label="Supply voltage">
+        </label>
+        <h3 style="margin-top:10px">Simulation Controls</h3>
+        <div class="btns">
+          <button data-a="run" id="runb" class="pri">Pause simulation</button>
+          <button data-a="allOn">All on</button>
+          <button data-a="allOff">All off</button>
+          <button data-a="rnd" class="dng">Burn random</button>
+          <button data-a="repAll">Replace burned-out</button>
+          <button data-a="resApp">Reset appliances</button>
+        </div>
+      </div>
+
+      <!-- Room Inspection Summary Card (shown when a room is selected) -->
+      <div class="card" id="roomCard" style="display:none">
+        <div class="card-hd">
+          <h3 id="rmTitle" style="margin:0">Room Inspection</h3>
+          <button class="sm" data-a="room" data-rm="all">All Rooms</button>
+        </div>
+        <div id="rmBody"></div>
+      </div>
+
+      <!-- Interactive Inspector Card (Appliance / Wire / Junction Box / MDP) -->
+      <div class="card" id="det">
+        <div class="card-hd" style="margin-bottom:4px">
+          <div>
+            <h3 id="dn" style="margin:0"></h3>
+            <div class="mut" id="dr"></div>
+          </div>
+          <span class="b ON" id="inspType">APPLIANCE</span>
+        </div>
+        <div id="inspBody"></div>
+        <div id="appControls">
+          <label style="display:block;margin-top:8px">Resistance: <output id="dro"></output> Ω
+            <input type="range" id="drs" min="1" max="100" step="1" aria-label="Appliance resistance">
+          </label>
+          <div class="btns">
+            <button data-a="dOn" id="bOn">Turn on</button>
+            <button data-a="dOff" id="bOff">Turn off</button>
+            <button data-a="dBurn" id="bBurn" class="dng">Burn out</button>
+            <button data-a="dRep" id="bRep">Replace</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Totals -->
+      <div class="card">
+        <h3>Live Circuit Totals</h3>
+        <div class="tiles" id="tiles"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SECTION 2: CIRCUIT SIMULATOR ==================== -->
+<section class="sec" id="s-circuit">
+  <div class="card">
+    <div class="card-hd">
+      <h2>Conventional Electrical Circuit Diagram</h2>
+      <div class="seg" style="max-width:260px">
+        <button data-a="mode" data-m="series" id="mS2">Series</button>
+        <button data-a="mode" data-m="parallel" id="mP2">Parallel</button>
+      </div>
+    </div>
+    <div class="mut" style="margin-bottom:8px">Arrows and moving dashes show conventional current (+ terminal to − terminal). Click any appliance component to highlight its physical wire route in the house.</div>
+    <div class="dw" id="dg"></div>
+    <div id="diagNote" class="ctx-box"></div>
+  </div>
+
+  <div class="card">
+    <h2>Series vs Parallel Comparison</h2>
+    <div class="tw">
+      <table>
+        <tr><th>Concept</th><th>Series</th><th>Parallel</th></tr>
+        <tr><td>Current path</td><td>One shared continuous loop</td><td>Separate independent branches</td></tr>
+        <tr><td>Same current</td><td>Yes (I<sub>total</sub> = I<sub>1</sub> = I<sub>2</sub> = …)</td><td>No, branch currents differ (I<sub>n</sub> = V / R<sub>n</sub>)</td></tr>
+        <tr><td>Same voltage</td><td>No, divided (V<sub>n</sub> = I × R<sub>n</sub>)</td><td>Yes, full supply voltage across each branch</td></tr>
+        <tr><td>Total resistance</td><td>R<sub>total</sub> = R<sub>1</sub> + R<sub>2</sub> + …</td><td>1/R<sub>total</sub> = 1/R<sub>1</sub> + 1/R<sub>2</sub> + …</td></tr>
+        <tr><td>One appliance burns out</td><td>Entire circuit opens (I = 0 A)</td><td>Only that branch opens; others continue</td></tr>
+        <tr><td>Individual switching</td><td>Limited by shared pathway</td><td>Independent control per branch</td></tr>
+      </table>
+    </div>
+    <div class="btns"><button class="pri" data-a="cmp">Run live fault comparison</button></div>
+    <div class="g3" id="cmpo" style="margin-top:8px"></div>
+  </div>
+</section>
+
+<!-- ==================== SECTION 3: PHYSICS DASHBOARD ==================== -->
+<section class="sec" id="s-dash">
+  <div class="card">
+    <div class="card-hd">
+      <h2>Circuit Integrity &amp; Live Electrical Summary</h2>
+      <span id="dashIntegrity"></span>
+    </div>
+    <div class="tiles" id="dashTiles"></div>
+  </div>
+
+  <div class="card">
+    <h2>Appliance Monitor (Branch Readings)</h2>
+    <div class="tw" id="tb"></div>
+  </div>
+
+  <div class="card">
+    <h2>Junction Current Monitor (KCL Verification)</h2>
+    <div class="mut" style="margin-bottom:6px">Kirchhoff's Current Law requires total incoming current to equal total outgoing current at every distribution junction.</div>
+    <div class="tw" id="jbTable"></div>
+  </div>
+
+  <div class="card">
+    <h2>Calculation Verification Panel</h2>
+    <div class="mut" style="margin-bottom:8px">This section checks whether the electrical readings satisfy Ohm's Law, equivalent resistance, Kirchhoff's Current Law (KCL), Kirchhoff's Voltage Law (KVL), and power conservation.</div>
+    <div class="ver-grid" id="verPanel"></div>
+  </div>
+
+  <div class="g3">
+    <div class="card"><h3>Formula Explorer</h3><div class="eq" id="fx"></div></div>
+    <div class="card"><h3>Power per Appliance</h3><div id="bars"></div></div>
+    <div class="card"><h3>Trend (Current blue, Power amber)</h3><svg id="tr" viewBox="0 0 300 110" width="100%" role="img" aria-label="Trend of total current and power"></svg></div>
+  </div>
+
+  <div class="card">
+    <h3>Event History</h3>
+    <div id="log" class="mut" style="max-height:220px;overflow:auto"></div>
+  </div>
+</section>
+
+<!-- ==================== SECTION 4: EXPERIMENT LAB ==================== -->
+<section class="sec" id="s-exp">
+  <div class="card">
+    <h2>Ohm's Law Experiment</h2>
+    <div class="g3">
+      <div>
+        <label>Voltage: <b id="ovv"></b> V<input type="range" id="ov" min="1" max="24" value="12"></label>
+        <label>Resistance: <b id="orv"></b> Ω<input type="range" id="or" min="1" max="100" value="24"></label>
+        <p class="mut">What happens to current when voltage increases while resistance stays constant?</p>
+      </div>
+      <div>
+        <div class="eq" id="oeq"></div>
+        <svg viewBox="0 0 200 50" width="100%" aria-hidden="true">
+          <rect x="2" y="30" width="196" height="12" rx="4" fill="var(--p2)" stroke="var(--bd)"/>
+          <rect id="ob" x="2" y="30" height="12" rx="4" fill="var(--ac)"/>
+          <circle id="obulb" cx="100" cy="14" r="11" fill="#ffd23f" stroke="#667" stroke-width="2"/>
+        </svg>
+        <div class="mut" id="ot"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Electrical Power Experiment</h2>
+    <label>Appliance <select id="ps" aria-label="Appliance"></select></label>
+    <div class="eq" id="peq" style="margin-top:8px"></div>
+  </div>
+
+  <div id="exps"></div>
+</section>
+
+<!-- ==================== SECTION 5: LEARNING CENTER ==================== -->
+<section class="sec" id="s-learn">
+  <div class="card"><h2>Lessons &amp; Concepts</h2><div id="les"></div></div>
+  <div class="card"><h2>Knowledge Check <span class="mut" id="qs"></span></h2><div id="quiz"></div></div>
+</section>
+
+<!-- ==================== SECTION 6: ABOUT PROJECT ==================== -->
+<section class="sec" id="s-about">
+  <div class="card">
+    <h2>About The Unplugged House</h2>
+    <p><b>The Unplugged House</b> is an interactive DC circuit laboratory and household wiring visualization environment for Electricity and Magnetism education. One authoritative calculation engine drives the architectural house floor plan, physical hidden wiring layer, conventional circuit diagram, junction monitor, calculation verification panel, tables, and charts so every perspective stays synchronized.</p>
+    <p><b>Model Assumptions:</b> Ideal low-voltage DC supply (default 12 V, adjustable 1–24 V), ideal zero-resistance conductors, and eight household appliances modeled as equivalent ohmic resistors. Switching an appliance OFF or burning it out creates an open circuit. In series mode, an open component interrupts the entire loop; in parallel mode, it interrupts only its own branch.</p>
+    <div class="disclaimer">
+      <b>Important Technical Distinction:</b> This visualization represents an idealized low-voltage DC circuit simulation for educational purposes. Positive DC (+) and negative DC (−) conductors are not equivalent to residential AC live, neutral, or protective earth/grounding conductors. Real household electrical wiring must comply with applicable electrical codes and must be designed, installed, and inspected by qualified professionals.
+    </div>
+    <p class="mut" style="margin-top:10px">Single-file offline architecture: save this HTML file and open it in any modern browser without internet access.</p>
+    <div class="btns"><button class="dng" data-a="wipe">Reset application data</button></div>
+  </div>
+</section>
+</main>
+
+<!-- Dialogs -->
+<dialog id="dlg"><form method="dialog"><p id="cm"></p><div class="btns"><button value="cancel">Cancel</button><button value="ok" class="pri">Confirm</button></div></form></dialog>
+<dialog id="hd"><form method="dialog"><h3>How to Use The Unplugged House</h3><p>Use the <b>View Mode</b> bar to switch between Normal House, Hidden Wiring, X-Ray House, Circuit Diagram, and Split Comparison without resetting your circuit. Click any appliance, switch, junction box, or wire (with Wire Inspection enabled) to trace its complete electrical path across all views. Use <b>Room Filter</b> to isolate a single room, and open the <b>Physics Dashboard</b> for step-by-step Ohm's Law, KCL, KVL, and Power Conservation checks.</p><button class="pri" value="ok">Close</button></form></dialog>
+<dialog id="sd"><form method="dialog"><h3>Settings</h3><div class="btns"><button type="button" data-a="theme">Toggle dark/light theme</button><button type="button" data-a="wipe" class="dng">Reset application data</button></div><div class="btns"><button class="pri" value="ok">Close</button></div></form></dialog>
+
+<script src="app.js" defer></script>
+</body>
+</html>
