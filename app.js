@@ -197,7 +197,7 @@ function buildWiringTopology(c) {
     };
 
     // Main Trunk: MDP -> JB2
-    addPair("W-TRK-01", "MDP", "JB2", "Living Room", DEF.map(d=>d.id), "Main DC Trunk", [[64,205],[180,205]], [0,-3]);
+    addPair("W-TRK-01", "MDP", "JB2", "Living Room", DEF.map(d=>d.id), "Main DC Trunk", [[78,205],[180,205]], [0,-3]);
     // Feeders from JB2
     addPair("W-FDR-JB1", "JB2", "JB1", "Living Room", ["cl","lf"], "Living Room North Feeder", [[180,205],[180,44]], [-3,0]);
     addPair("W-FDR-JB3", "JB2", "JB3", "Bedroom",     ["bl","bf"], "Bedroom Feeder", [[180,205],[320,205],[320,44],[460,44]], [0,-3]);
@@ -205,28 +205,28 @@ function buildWiringTopology(c) {
     addPair("W-FDR-JB5", "JB2", "JB5", "Dining Area", ["dl"],      "Dining Area Feeder", [[180,205],[510,205],[510,228]], [0,3]);
 
     // Individual Appliance Branches (from Junction Box via Switch to Appliance)
-    addPair("W-BR-CL", "JB1", "Ceiling Light",   "Living Room", ["cl"], "Branch 1 (CL)", [[180,44],[115,44],[115,95]], [-3,0]);
-    addPair("W-BR-LF", "JB1", "Living Room Fan", "Living Room", ["lf"], "Branch 2 (LF)", [[180,44],[245,44],[245,95]], [3,0]);
-    addPair("W-BR-TV", "JB2", "Television",      "Living Room", ["tv"], "Branch 3 (TV)", [[180,205],[180,144]], [3,0]);
-    addPair("W-BR-BL", "JB3", "Bedroom Light",   "Bedroom",     ["bl"], "Branch 4 (BL)", [[460,44],[410,44],[410,95]], [-3,0]);
-    addPair("W-BR-BF", "JB3", "Bedroom Fan",     "Bedroom",     ["bf"], "Branch 5 (BF)", [[460,44],[565,44],[565,125]], [3,0]);
-    addPair("W-BR-RF", "JB4", "Refrigerator",    "Kitchen",     ["rf"], "Branch 6 (RF)", [[140,228],[92,228],[92,318]], [-3,0]);
-    addPair("W-BR-KL", "JB4", "Kitchen Light",   "Kitchen",     ["kl"], "Branch 7 (KL)", [[140,228],[185,228],[185,295]], [3,0]);
-    addPair("W-BR-DL", "JB5", "Dining Light",    "Dining Area", ["dl"], "Branch 8 (DL)", [[510,228],[510,305]], [-3,0]);
+    addPair("W-BR-CL", "JB1", "Ceiling Light",   "Living Room", ["cl"], "Branch 1 (CL)", [[180,44],[115,44],[115,108]], [-3,0]);
+    addPair("W-BR-LF", "JB1", "Living Room Fan", "Living Room", ["lf"], "Branch 2 (LF)", [[180,44],[245,44],[245,108]], [3,0]);
+    addPair("W-BR-TV", "JB2", "Television",      "Living Room", ["tv"], "Branch 3 (TV)", [[180,205],[144,205],[144,152],[196,152]], [3,0]);
+    addPair("W-BR-BL", "JB3", "Bedroom Light",   "Bedroom",     ["bl"], "Branch 4 (BL)", [[460,44],[410,44],[410,108]], [-3,0]);
+    addPair("W-BR-BF", "JB3", "Bedroom Fan",     "Bedroom",     ["bf"], "Branch 5 (BF)", [[460,44],[565,44],[565,132]], [3,0]);
+    addPair("W-BR-RF", "JB4", "Refrigerator",    "Kitchen",     ["rf"], "Branch 6 (RF)", [[140,228],[92,228],[92,324]], [-3,0]);
+    addPair("W-BR-KL", "JB4", "Kitchen Light",   "Kitchen",     ["kl"], "Branch 7 (KL)", [[140,228],[185,228],[185,304]], [3,0]);
+    addPair("W-BR-DL", "JB5", "Dining Light",    "Dining Area", ["dl"], "Branch 8 (DL)", [[510,228],[510,318]], [-3,0]);
   } else {
     // Series Mode: ONE continuous clockwise daisy-chain loop through all 8 appliances
     const I = c.I;
     const isClosed = !c.open && I > 0;
     const segs = [
-      { id:"W-SER-01", from:"MDP (+)",       to:"JB1 / Ceiling Light", room:"Living Room", apps:["cl"], pts:[[64,200],[180,200],[180,44],[115,44],[115,95]] },
-      { id:"W-SER-02", from:"Ceiling Light", to:"Living Room Fan",     room:"Living Room", apps:["cl","lf"], pts:[[115,95],[115,52],[245,52],[245,95]] },
-      { id:"W-SER-03", from:"Living Room Fan", to:"Television",        room:"Living Room", apps:["lf","tv"], pts:[[245,95],[245,144],[180,144]] },
-      { id:"W-SER-04", from:"Television",    to:"JB3 / Bedroom Light", room:"Bedroom",     apps:["tv","bl"], pts:[[180,144],[320,144],[320,44],[410,44],[410,95]] },
-      { id:"W-SER-05", from:"Bedroom Light", to:"Bedroom Fan",         room:"Bedroom",     apps:["bl","bf"], pts:[[410,95],[410,44],[565,44],[565,125]] },
-      { id:"W-SER-06", from:"Bedroom Fan",   to:"JB5 / Dining Light",  room:"Dining Area", apps:["bf","dl"], pts:[[565,125],[565,228],[510,228],[510,305]] },
-      { id:"W-SER-07", from:"Dining Light",  to:"JB4 / Kitchen Light", room:"Kitchen",     apps:["dl","kl"], pts:[[510,305],[510,368],[185,368],[185,295]] },
-      { id:"W-SER-08", from:"Kitchen Light", to:"Refrigerator",        room:"Kitchen",     apps:["kl","rf"], pts:[[185,295],[185,228],[92,228],[92,318]] },
-      { id:"W-SER-09", from:"Refrigerator",  to:"MDP (−)",             room:"Kitchen",     apps:["rf"],      pts:[[92,318],[48,318],[48,218]] }
+      { id:"W-SER-01", from:"MDP (+)",       to:"JB1 / Ceiling Light", room:"Living Room", apps:["cl"], pts:[[78,200],[180,200],[180,44],[115,44],[115,108]] },
+      { id:"W-SER-02", from:"Ceiling Light", to:"Living Room Fan",     room:"Living Room", apps:["cl","lf"], pts:[[115,102],[115,44],[245,44],[245,102]] },
+      { id:"W-SER-03", from:"Living Room Fan", to:"Television",        room:"Living Room", apps:["lf","tv"], pts:[[245,108],[245,152],[196,152]] },
+      { id:"W-SER-04", from:"Television",    to:"JB3 / Bedroom Light", room:"Bedroom",     apps:["tv","bl"], pts:[[196,152],[320,152],[320,44],[410,44],[410,108]] },
+      { id:"W-SER-05", from:"Bedroom Light", to:"Bedroom Fan",         room:"Bedroom",     apps:["bl","bf"], pts:[[410,102],[410,44],[565,44],[565,130]] },
+      { id:"W-SER-06", from:"Bedroom Fan",   to:"JB5 / Dining Light",  room:"Dining Area", apps:["bf","dl"], pts:[[565,130],[565,228],[510,228],[510,312]] },
+      { id:"W-SER-07", from:"Dining Light",  to:"JB4 / Kitchen Light", room:"Kitchen",     apps:["dl","kl"], pts:[[510,312],[510,368],[185,368],[185,300]] },
+      { id:"W-SER-08", from:"Kitchen Light", to:"Refrigerator",        room:"Kitchen",     apps:["kl","rf"], pts:[[185,300],[185,228],[92,228],[92,322]] },
+      { id:"W-SER-09", from:"Refrigerator",  to:"MDP (−)",             room:"Kitchen",     apps:["rf"],      pts:[[92,322],[48,322],[48,228]] }
     ];
     segs.forEach((sg, idx) => {
       const targetApp = sg.apps[sg.apps.length - 1];
@@ -311,13 +311,44 @@ function renderHouseSVG(c, wires, vmode) {
     s += `<text x="${r.lx}" y="${r.ly}" font-size="11.5" font-weight="700" opacity="${isDim ? 0.35 : 1}">${r.name.toUpperCase()}</text>`;
   });
 
-  // Architectural doorway gaps & bathroom fixtures (non-electrical)
-  s += `<g stroke="var(--wall-str)" stroke-width="1.5" fill="none" opacity="0.65">
-    <path d="M320 120v30" stroke="var(--room-bg)" stroke-width="4"/><path d="M320 120a24 24 0 0 1 24 24"/>
-    <path d="M240 245v26" stroke="var(--room-bg)" stroke-width="4"/><path d="M240 245a22 22 0 0 0 -22 22"/>
-    <path d="M370 250v26" stroke="var(--room-bg)" stroke-width="4"/><path d="M370 250a22 22 0 0 1 22 22"/>
-    <rect x="258" y="330" width="94" height="44" rx="6"/><circle cx="276" cy="352" r="5"/>
-    <rect x="282" y="226" width="44" height="22" rx="4"/><circle cx="304" cy="237" r="4"/>
+  // Architectural Doors connecting every room + Main Entrance + Bathroom fixtures
+  s += `<g class="doors-layer">
+    <!-- Main Entrance Door (Exterior Left Wall -> Living Room) -->
+    <line x1="30" y1="118" x2="30" y2="150" stroke="var(--room-bg)" stroke-width="6"/>
+    <line class="door-leaf" x1="30" y1="118" x2="58" y2="132"/>
+    <path class="door-arc" d="M58 132 A30 30 0 0 1 30 150"/>
+    <text x="16" y="138" font-size="7.5" font-weight="700" text-anchor="middle" transform="rotate(-90 16 138)" style="fill:var(--wa)">ENTRY</text>
+
+    <!-- Door: Living Room <-> Bedroom -->
+    <line x1="320" y1="108" x2="320" y2="138" stroke="var(--room-bg)" stroke-width="5"/>
+    <line class="door-leaf" x1="320" y1="108" x2="346" y2="122"/>
+    <path class="door-arc" d="M346 122 A28 28 0 0 1 320 138"/>
+
+    <!-- Door: Living Room <-> Kitchen -->
+    <line x1="96" y1="210" x2="126" y2="210" stroke="var(--room-bg)" stroke-width="5"/>
+    <line class="door-leaf" x1="96" y1="210" x2="112" y2="234"/>
+    <path class="door-arc" d="M112 234 A28 28 0 0 0 126 210"/>
+
+    <!-- Door: Living Room <-> Bathroom -->
+    <line x1="274" y1="210" x2="302" y2="210" stroke="var(--room-bg)" stroke-width="5"/>
+    <line class="door-leaf" x1="274" y1="210" x2="288" y2="234"/>
+    <path class="door-arc" d="M288 234 A26 26 0 0 0 302 210"/>
+
+    <!-- Door: Bedroom <-> Dining Area -->
+    <line x1="418" y1="210" x2="448" y2="210" stroke="var(--room-bg)" stroke-width="5"/>
+    <line class="door-leaf" x1="418" y1="210" x2="434" y2="235"/>
+    <path class="door-arc" d="M434 235 A28 28 0 0 0 448 210"/>
+
+    <!-- Door: Bathroom <-> Dining Area -->
+    <line x1="370" y1="262" x2="370" y2="290" stroke="var(--room-bg)" stroke-width="5"/>
+    <line class="door-leaf" x1="370" y1="262" x2="394" y2="276"/>
+    <path class="door-arc" d="M394 276 A26 26 0 0 1 370 290"/>
+
+    <!-- Bathroom fixtures (non-electrical) -->
+    <g stroke="var(--wall-str)" stroke-width="1.5" fill="none" opacity="0.65">
+      <rect x="258" y="330" width="94" height="44" rx="6"/><circle cx="276" cy="352" r="5"/>
+      <rect x="282" y="242" width="44" height="20" rx="4"/><circle cx="304" cy="252" r="3.5"/>
+    </g>
   </g>
   <text x="305" y="302" font-size="9.5" text-anchor="middle" style="fill:var(--mut)" opacity="${rm !== "all" && rm !== "Bathroom" ? 0.3 : 0.85}">Architectural Only</text>
   <text x="305" y="314" font-size="9" text-anchor="middle" style="fill:var(--mut)" opacity="${rm !== "all" && rm !== "Bathroom" ? 0.3 : 0.85}">(No DC Loads)</text>`;
@@ -353,19 +384,46 @@ function renderHouseSVG(c, wires, vmode) {
       s += `<path class="flow-ov ${w.polarity === "neg" ? "neg" : ""}" style="${sp}" d="${w.d}"/>`;
     }
   });
+
+  // Visible Inline Resistor Symbols along each appliance wire branch
+  DEF.forEach(d => {
+    const a = ap(d.id), r = c.rows[d.id];
+    const isDim = rm !== "all" && rm !== d.room;
+    const isSel = S.sel === d.id && S.insp.type === "app";
+    const rCol = a.s === "burnt" ? "var(--er)" : a.s === "off" ? "var(--wa)" : r.i > 0 ? "var(--ac)" : "var(--wire)";
+    const rx = d.res.x, ry = d.res.y;
+    if (d.res.o === "h") {
+      s += `<g class="res-el" data-a="sel" data-id="${d.id}" opacity="${isDim ? 0.25 : 1}">
+        <rect class="res-bg" x="${rx - 15}" y="${ry - 7}" width="30" height="14" rx="2" stroke="${isSel ? "var(--ac)" : "var(--bd)"}" stroke-width="${isSel ? 1.8 : 1}"/>
+        <path class="res-zig" stroke="${rCol}" d="M${rx - 13} ${ry} l3 -4 l4 8 l4 -8 l4 8 l4 -8 l4 8 l3 -4"/>
+        <text x="${rx}" y="${ry - 9}" font-size="8" font-weight="700" text-anchor="middle" style="fill:${rCol}">${a.R}Ω</text>
+        <title>Resistor for ${d.n}: ${a.R} Ω (${fi(r.i)} A) — Click to inspect/adjust</title>
+      </g>`;
+    } else {
+      s += `<g class="res-el" data-a="sel" data-id="${d.id}" opacity="${isDim ? 0.25 : 1}">
+        <rect class="res-bg" x="${rx - 7}" y="${ry - 14}" width="14" height="28" rx="2" stroke="${isSel ? "var(--ac)" : "var(--bd)"}" stroke-width="${isSel ? 1.8 : 1}"/>
+        <path class="res-zig" stroke="${rCol}" d="M${rx} ${ry - 12} l-4 3 l8 4 l-8 4 l8 4 l-8 4 l8 3 l-4 2"/>
+        <text x="${rx + 10}" y="${ry + 3}" font-size="8" font-weight="700" text-anchor="start" style="fill:${rCol}">${a.R}Ω</text>
+        <title>Resistor for ${d.n}: ${a.R} Ω (${fi(r.i)} A) — Click to inspect/adjust</title>
+      </g>`;
+    }
+  });
   s += `</g>`;
 
-  // Main Distribution Panel (MDP)
+  // Main Power Supply / Distribution Panel (MDP)
   const mdpSel = S.insp.type === "mdp" || hlSet.mdp;
   const mdpStatusCol = c.open ? "var(--er)" : "var(--ok)";
-  s += `<g class="mdp-el" data-a="selMdp" tabindex="0" role="button" aria-label="Main Distribution Panel, ${c.V} V DC, ${fi(c.I)} A">
-    <rect x="30" y="182" width="38" height="46" rx="4" fill="var(--nv)" stroke="${mdpSel ? "var(--ac)" : "#60a5fa"}" stroke-width="${mdpSel ? 3 : 1.8}"/>
-    <text x="49" y="195" font-size="8.5" font-weight="700" text-anchor="middle" style="fill:#fff">MDP</text>
-    <text x="49" y="206" font-size="8" text-anchor="middle" style="fill:#93c5fd">${c.V}V DC</text>
-    <circle cx="39" cy="218" r="3" fill="#3b82f6"/><text x="39" y="220.5" font-size="6.5" text-anchor="middle" style="fill:#fff">+</text>
-    <circle cx="59" cy="218" r="3" fill="#64748b"/><text x="59" y="220.5" font-size="6.5" text-anchor="middle" style="fill:#fff">−</text>
-    <circle cx="62" cy="188" r="2.8" fill="${mdpStatusCol}"/>
-    <title>Main Distribution Panel (${c.V} V DC, I = ${fi(c.I)} A) — Click to inspect</title>
+  s += `<g class="mdp-el" data-a="selMdp" tabindex="0" role="button" aria-label="Main Power Supply, ${c.V} V DC, ${fi(c.I)} A">
+    <rect x="14" y="172" width="64" height="66" rx="5" fill="var(--nv)" stroke="${mdpSel ? "var(--ac)" : "#60a5fa"}" stroke-width="${mdpSel ? 3 : 2}"/>
+    <rect x="14" y="172" width="64" height="15" rx="4" fill="#1d4ed8"/>
+    <text x="46" y="182.5" font-size="7.4" font-weight="800" text-anchor="middle" style="fill:#fff;letter-spacing:.35px">MAIN POWER</text>
+    <circle cx="70" cy="195" r="3" fill="${mdpStatusCol}"/>
+    <path d="M33 196h22M38 201h12" stroke="#ffd23f" stroke-width="2.2" stroke-linecap="round"/>
+    <text x="46" y="214" font-size="8.8" font-weight="700" text-anchor="middle" style="fill:#fff">${c.V}V DC</text>
+    <text x="46" y="223" font-size="7.5" text-anchor="middle" style="fill:#93c5fd">${fi(c.I)} A</text>
+    <circle cx="30" cy="231" r="3.6" fill="#3b82f6"/><text x="30" y="233.5" font-size="7.2" font-weight="700" text-anchor="middle" style="fill:#fff">+</text>
+    <circle cx="62" cy="231" r="3.6" fill="#64748b"/><text x="62" y="233.5" font-size="7.2" font-weight="700" text-anchor="middle" style="fill:#fff">−</text>
+    <title>Main Power Supply / MDP (${c.V} V DC, I = ${fi(c.I)} A, P = ${fx(c.P, 2)} W) — Click to inspect</title>
   </g>`;
 
   // Interactive Junction Boxes (JB1–JB5)
@@ -382,18 +440,20 @@ function renderHouseSVG(c, wires, vmode) {
     </g>`;
   });
 
-  // Interactive Wall Switches
+  // Interactive Wall Switches (visible & clickable directly on the floor plan)
   DEF.forEach(d => {
     const a = ap(d.id);
     const isDim = rm !== "all" && rm !== d.room;
     const isOpen = a.s !== "on";
     const swCol = a.s === "burnt" ? "var(--er)" : a.s === "off" ? "var(--wa)" : "var(--ok)";
-    s += `<g class="sw-el" data-a="tog" data-id="${d.id}" tabindex="0" role="button" aria-label="Switch for ${d.n}, currently ${a.s}" opacity="${isDim ? 0.28 : 1}">
-      <rect x="${d.sw.x - 9}" y="${d.sw.y - 7}" width="18" height="14" rx="2.5" fill="var(--pn)" stroke="${swCol}" stroke-width="1.6"/>
-      <circle cx="${d.sw.x - 4}" cy="${d.sw.y}" r="1.6" fill="${swCol}"/>
-      <circle cx="${d.sw.x + 4}" cy="${d.sw.y}" r="1.6" fill="${swCol}"/>
-      <line x1="${d.sw.x - 4}" y1="${d.sw.y}" x2="${d.sw.x + 4}" y2="${isOpen ? d.sw.y - 4.5 : d.sw.y}" stroke="${swCol}" stroke-width="1.8"/>
-      <title>Switch for ${d.n} (${a.s.toUpperCase()}) — Click to toggle</title>
+    const swBg  = a.s === "burnt" ? "var(--erbg)" : a.s === "off" ? "var(--wabg)" : "var(--okbg)";
+    s += `<g class="sw-el" data-a="tog" data-id="${d.id}" tabindex="0" role="button" aria-label="${d.sw.lbl} Switch for ${d.n}, currently ${a.s}" opacity="${isDim ? 0.28 : 1}">
+      <rect x="${d.sw.x - 13}" y="${d.sw.y - 9}" width="26" height="18" rx="3" fill="${swBg}" stroke="${swCol}" stroke-width="1.8"/>
+      <circle cx="${d.sw.x - 6}" cy="${d.sw.y + 1}" r="1.8" fill="${swCol}"/>
+      <circle cx="${d.sw.x + 6}" cy="${d.sw.y + 1}" r="1.8" fill="${swCol}"/>
+      <line x1="${d.sw.x - 6}" y1="${d.sw.y + 1}" x2="${d.sw.x + 6}" y2="${isOpen ? d.sw.y - 4.5 : d.sw.y + 1}" stroke="${swCol}" stroke-width="2.1" stroke-linecap="round"/>
+      <text x="${d.sw.sd === "l" ? d.sw.x - 16 : d.sw.x + 16}" y="${d.sw.y + 3}" font-size="8" font-weight="700" text-anchor="${d.sw.sd === "l" ? "end" : "start"}" style="fill:${swCol}">${d.sw.lbl}</text>
+      <title>${d.sw.lbl} — Wall Switch for ${d.n} (${a.s.toUpperCase()}) — Click to toggle ON/OFF</title>
     </g>`;
   });
 
@@ -1254,11 +1314,18 @@ const FALLBACK_DATA = {
       "t": "light",
       "R": 24,
       "x": 115,
-      "y": 95,
+      "y": 108,
       "jb": "JB1",
       "sw": {
         "x": 115,
-        "y": 58
+        "y": 66,
+        "lbl": "SW1",
+        "sd": "l"
+      },
+      "res": {
+        "x": 148,
+        "y": 44,
+        "o": "h"
       },
       "outlet": null
     },
@@ -1269,15 +1336,22 @@ const FALLBACK_DATA = {
       "t": "fan",
       "R": 12,
       "x": 245,
-      "y": 95,
+      "y": 108,
       "jb": "JB1",
       "sw": {
         "x": 245,
-        "y": 58
+        "y": 66,
+        "lbl": "SW2",
+        "sd": "r"
+      },
+      "res": {
+        "x": 214,
+        "y": 44,
+        "o": "h"
       },
       "outlet": {
-        "x": 245,
-        "y": 40
+        "x": 288,
+        "y": 44
       }
     },
     {
@@ -1286,15 +1360,22 @@ const FALLBACK_DATA = {
       "room": "Living Room",
       "t": "tv",
       "R": 8,
-      "x": 180,
-      "y": 144,
+      "x": 196,
+      "y": 152,
       "jb": "JB2",
       "sw": {
-        "x": 142,
-        "y": 160
+        "x": 144,
+        "y": 166,
+        "lbl": "SW3",
+        "sd": "l"
+      },
+      "res": {
+        "x": 144,
+        "y": 190,
+        "o": "v"
       },
       "outlet": {
-        "x": 220,
+        "x": 236,
         "y": 196
       }
     },
@@ -1305,11 +1386,18 @@ const FALLBACK_DATA = {
       "t": "light",
       "R": 24,
       "x": 410,
-      "y": 95,
+      "y": 108,
       "jb": "JB3",
       "sw": {
         "x": 410,
-        "y": 58
+        "y": 66,
+        "lbl": "SW4",
+        "sd": "l"
+      },
+      "res": {
+        "x": 434,
+        "y": 44,
+        "o": "h"
       },
       "outlet": null
     },
@@ -1320,15 +1408,22 @@ const FALLBACK_DATA = {
       "t": "fan",
       "R": 12,
       "x": 565,
-      "y": 125,
+      "y": 132,
       "jb": "JB3",
       "sw": {
         "x": 565,
-        "y": 68
+        "y": 74,
+        "lbl": "SW5",
+        "sd": "r"
+      },
+      "res": {
+        "x": 516,
+        "y": 44,
+        "o": "h"
       },
       "outlet": {
         "x": 615,
-        "y": 125
+        "y": 132
       }
     },
     {
@@ -1338,15 +1433,22 @@ const FALLBACK_DATA = {
       "t": "fridge",
       "R": 6,
       "x": 92,
-      "y": 318,
+      "y": 324,
       "jb": "JB4",
       "sw": {
         "x": 92,
-        "y": 260
+        "y": 264,
+        "lbl": "SW6",
+        "sd": "l"
+      },
+      "res": {
+        "x": 114,
+        "y": 228,
+        "o": "h"
       },
       "outlet": {
         "x": 52,
-        "y": 318
+        "y": 324
       }
     },
     {
@@ -1356,11 +1458,18 @@ const FALLBACK_DATA = {
       "t": "light",
       "R": 24,
       "x": 185,
-      "y": 295,
+      "y": 304,
       "jb": "JB4",
       "sw": {
         "x": 185,
-        "y": 252
+        "y": 258,
+        "lbl": "SW7",
+        "sd": "r"
+      },
+      "res": {
+        "x": 164,
+        "y": 228,
+        "o": "h"
       },
       "outlet": null
     },
@@ -1371,11 +1480,18 @@ const FALLBACK_DATA = {
       "t": "light",
       "R": 24,
       "x": 510,
-      "y": 305,
+      "y": 318,
       "jb": "JB5",
       "sw": {
         "x": 510,
-        "y": 256
+        "y": 256,
+        "lbl": "SW8",
+        "sd": "r"
+      },
+      "res": {
+        "x": 510,
+        "y": 284,
+        "o": "v"
       },
       "outlet": null
     }
@@ -1662,9 +1778,7 @@ async function boot() {
   try {
     const res = await fetch("./data.json");
     if (res.ok) cfg = await res.json();
-  } catch (err) {
-    // Fallback used when opened directly via file:// without a local HTTP server
-  }
+  } catch (err) {}
   applyConfigData(cfg);
   init();
 }

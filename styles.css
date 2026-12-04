@@ -107,7 +107,11 @@ svg text{fill:var(--ink);font-family:inherit;user-select:none}
 .mode-wiring .wire-layer,.mode-xray .wire-layer{display:inline}
 
 /* Interactive SVG Hit Targets */
-.ap,.jb,.sw-el,.wire-hit,.diag-node,.mdp-el{cursor:pointer}
+.ap,.jb,.sw-el,.wire-hit,.diag-node,.mdp-el,.res-el{cursor:pointer}
+.door-leaf{stroke:var(--wa);stroke-width:2.6;stroke-linecap:round}
+.door-arc{fill:none;stroke:var(--wa);stroke-width:1.2;stroke-dasharray:3 2;opacity:.85}
+.res-bg{fill:var(--pn);stroke:var(--bd);stroke-width:1}
+.res-zig{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .ap:focus-visible,.jb:focus-visible,.sw-el:focus-visible,.diag-node:focus-visible{outline:none}
 .ring{fill:none;stroke:transparent;stroke-width:2.5;stroke-dasharray:5 3}
 .ap.sel .ring,.ap:focus-visible .ring{stroke:var(--ac);stroke-width:3}
